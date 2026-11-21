@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somos4studio.com.ar/sitemap.xml
