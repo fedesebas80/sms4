@@ -222,6 +222,38 @@ input[type=number]:focus,textarea:focus{outline:none;border-color:var(--teal-lt)
 .ig-band p{color:var(--ink2)}
 .ig-band strong{color:var(--ink)}
 
+
+/* galería */
+.gal-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.gf{cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line2);background:transparent;color:var(--ink2);transition:all .18s}
+.gf small{font-family:var(--mono);font-size:11px;margin-left:4px;color:var(--ink3)}
+.gf:hover{color:var(--ink);border-color:var(--ink3)}
+.gf.on{background:var(--teal);border-color:var(--teal);color:#04282B}
+.gf.on small{color:#04282B}
+.gal{columns:4 240px;column-gap:14px}
+.gi{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:14px;overflow:hidden;background:var(--mid);border:1px solid var(--line)}
+.gi[hidden]{display:none}
+.gi-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gi img{width:100%;height:auto;display:block;transition:transform .5s ease}
+.gi:hover img{transform:scale(1.04)}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(12,15,18,.92));display:flex;flex-direction:column;gap:2px;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.gi:hover figcaption,.gi-btn:focus-visible+figcaption{opacity:1;transform:none}
+.gi figcaption span{font-weight:700;font-size:14px;line-height:1.3}
+.gi figcaption em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-lt)}
+@media (hover:none){.gi figcaption{opacity:1;transform:none}}
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.lb::backdrop{background:rgba(8,10,12,.94);backdrop-filter:blur(6px)}
+.lb-in{position:fixed;inset:0;display:grid;place-items:center;padding:60px 70px 80px}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb p{position:fixed;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);font-weight:600}
+.lb p small{display:block;color:var(--ink3);font-family:var(--mono);font-size:11px;letter-spacing:.12em;margin-top:4px}
+.lb-x,.lb-nav{position:fixed;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(28,33,39,.9);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb-x{top:18px;right:18px}
+.lb-nav.p{left:16px;top:50%;transform:translateY(-50%)}
+.lb-nav.n{right:16px;top:50%;transform:translateY(-50%)}
+.lb-x:hover,.lb-nav:hover{border-color:var(--teal-lt);color:var(--teal-lt)}
+@media (max-width:760px){.gal{columns:2 150px;column-gap:10px}.gi{margin-bottom:10px}.lb-in{padding:60px 10px 90px}.lb-nav{top:auto;bottom:70px;transform:none}}
+
 /* materiales */
 .mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mat{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;overflow:hidden}
@@ -476,13 +508,36 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-
     <div class="sec-head rv">
       <div><div class="eyebrow mono"><span class="bars"><i></i><i></i><i></i><i></i></span>Portfolio</div>
       <h2>Lo que <em>salió de nuestras</em> impresoras</h2></div>
-      <p>Algunas de las cosas que más nos piden. ¿La tuya no está? Mejor: nos encantan los desafíos.</p>
+      <p>Trabajos reales, hechos acá. ¿Lo tuyo no está? Mejor: nos encantan los desafíos.</p>
     </div>
-    <div class="proj-grid">
-      <article class="proj rv" style="--c:var(--teal-lt)"><div class="proj-vis"><svg><use href="#i-organizer"/></svg></div><div class="proj-body"><h3>Organizadores de escritorio</h3><p>Sets modulares con encastre. Funcionales y personalizables en color.</p><div class="tags"><span>PLA</span><span>Modular</span></div></div></article>
-      <article class="proj rv" style="--c:var(--copper-lt)"><div class="proj-vis"><svg><use href="#i-figure"/></svg></div><div class="proj-body"><h3>Figuras &amp; miniaturas</h3><p>Personajes, mascotas y figuras de colección con detalle fino.</p><div class="tags"><span>PLA+</span><span>Custom</span></div></div></article>
-      <article class="proj rv" style="--c:var(--blue)"><div class="proj-vis"><svg><use href="#i-gear"/></svg></div><div class="proj-body"><h3>Piezas industriales</h3><p>Repuestos y piezas funcionales en PETG y TPU para uso técnico.</p><div class="tags"><span>PETG</span><span>TPU</span></div></div></article>
-      <article class="proj rv" style="--c:var(--gold)"><div class="proj-vis"><svg><use href="#i-letters"/></svg></div><div class="proj-body"><h3>Logos &amp; letras 3D</h3><p>Letras corpóreas, logos y displays multicolor para negocios y eventos.</p><div class="tags"><span>Multicolor</span><span>Branding</span></div></div></article>
+    <div class="gal-filters rv" role="tablist" aria-label="Filtrar trabajos">
+      <button class="gf on" data-f="all" role="tab" aria-selected="true">Todos <small>21</small></button>
+      <button class="gf" data-f="hogar" role="tab" aria-selected="false">Hogar &amp; deco <small>8</small></button>
+      <button class="gf" data-f="juguetes" role="tab" aria-selected="false">Juguetes <small>8</small></button>
+      <button class="gf" data-f="empresas" role="tab" aria-selected="false">Empresas <small>5</small></button>
+    </div>
+    <div class="gal" id="gal">
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/pulpo-articulado.webp" aria-label="Ampliar: Pulpo articulado multicolor"><img src="/img/trabajos/pulpo-articulado-sm.webp" alt="Pulpo articulado multicolor" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Pulpo articulado multicolor</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/figuras-articuladas.webp" aria-label="Ampliar: Figuras articuladas multicolor"><img src="/img/trabajos/figuras-articuladas-sm.webp" alt="Figuras articuladas multicolor" width="420" height="560" loading="lazy" decoding="async"></button><figcaption><span>Figuras articuladas multicolor</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="empresas"><button type="button" class="gi-btn" data-full="/img/trabajos/soportes-bio.webp" aria-label="Ampliar: Soportes de celular con logo para Bio"><img src="/img/trabajos/soportes-bio-sm.webp" alt="Soportes de celular con logo para Bio" width="420" height="560" loading="lazy" decoding="async"></button><figcaption><span>Soportes de celular con logo para Bio</span><em>Empresas</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/macetas-figuras.webp" aria-label="Ampliar: Macetas con figuras sentadas"><img src="/img/trabajos/macetas-figuras-sm.webp" alt="Macetas con figuras sentadas" width="560" height="315" loading="lazy" decoding="async"></button><figcaption><span>Macetas con figuras sentadas</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/fidgets-sensoriales.webp" aria-label="Ampliar: Fidgets y juguetes sensoriales"><img src="/img/trabajos/fidgets-sensoriales-sm.webp" alt="Fidgets y juguetes sensoriales" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Fidgets y juguetes sensoriales</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="empresas"><button type="button" class="gi-btn" data-full="/img/trabajos/llaveros-area93.webp" aria-label="Ampliar: Llaveros destapadores para Área 93 Fútbol y Pádel"><img src="/img/trabajos/llaveros-area93-sm.webp" alt="Llaveros destapadores para Área 93 Fútbol y Pádel" width="420" height="560" loading="lazy" decoding="async"></button><figcaption><span>Llaveros destapadores para Área 93 Fútbol y Pádel</span><em>Empresas</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/maceta-columpio.webp" aria-label="Ampliar: Maceta colgante con columpio"><img src="/img/trabajos/maceta-columpio-sm.webp" alt="Maceta colgante con columpio" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Maceta colgante con columpio</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="empresas"><button type="button" class="gi-btn" data-full="/img/trabajos/kits-sensoriales.webp" aria-label="Ampliar: Kits de juguetes sensoriales en caja de marca"><img src="/img/trabajos/kits-sensoriales-sm.webp" alt="Kits de juguetes sensoriales en caja de marca" width="560" height="420" loading="lazy" decoding="async"></button><figcaption><span>Kits de juguetes sensoriales en caja de marca</span><em>Empresas</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/soporte-articulado.webp" aria-label="Ampliar: Soporte articulado para celular"><img src="/img/trabajos/soporte-articulado-sm.webp" alt="Soporte articulado para celular" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Soporte articulado para celular</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/zanahorias-articuladas.webp" aria-label="Ampliar: Zanahorias articuladas con cajón"><img src="/img/trabajos/zanahorias-articuladas-sm.webp" alt="Zanahorias articuladas con cajón" width="420" height="560" loading="lazy" decoding="async"></button><figcaption><span>Zanahorias articuladas con cajón</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/cascanueces-navidad.webp" aria-label="Ampliar: Cascanueces y árboles navideños"><img src="/img/trabajos/cascanueces-navidad-sm.webp" alt="Cascanueces y árboles navideños" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Cascanueces y árboles navideños</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="empresas"><button type="button" class="gi-btn" data-full="/img/trabajos/llaveros-vetcenter.webp" aria-label="Ampliar: Llaveros personalizados para Vet Center"><img src="/img/trabajos/llaveros-vetcenter-sm.webp" alt="Llaveros personalizados para Vet Center" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Llaveros personalizados para Vet Center</span><em>Empresas</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/juego-zanahorias.webp" aria-label="Ampliar: Juego de cosecha de zanahorias"><img src="/img/trabajos/juego-zanahorias-sm.webp" alt="Juego de cosecha de zanahorias" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Juego de cosecha de zanahorias</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/nombres-portalapices.webp" aria-label="Ampliar: Portalápices y carteles con nombre"><img src="/img/trabajos/nombres-portalapices-sm.webp" alt="Portalápices y carteles con nombre" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Portalápices y carteles con nombre</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/dinos-equilibrio.webp" aria-label="Ampliar: Juego de equilibrio con dinosaurios"><img src="/img/trabajos/dinos-equilibrio-sm.webp" alt="Juego de equilibrio con dinosaurios" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Juego de equilibrio con dinosaurios</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/portavelas-flor.webp" aria-label="Ampliar: Portavelas con forma de flor"><img src="/img/trabajos/portavelas-flor-sm.webp" alt="Portavelas con forma de flor" width="560" height="315" loading="lazy" decoding="async"></button><figcaption><span>Portavelas con forma de flor</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="empresas"><button type="button" class="gi-btn" data-full="/img/trabajos/soporte-bio.webp" aria-label="Ampliar: Soporte de celular corporativo para Bio"><img src="/img/trabajos/soporte-bio-sm.webp" alt="Soporte de celular corporativo para Bio" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Soporte de celular corporativo para Bio</span><em>Empresas</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/cocinita.webp" aria-label="Ampliar: Set de cocinita de juguete"><img src="/img/trabajos/cocinita-sm.webp" alt="Set de cocinita de juguete" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Set de cocinita de juguete</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/pesebre.webp" aria-label="Ampliar: Pesebre y árbol navideño"><img src="/img/trabajos/pesebre-sm.webp" alt="Pesebre y árbol navideño" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Pesebre y árbol navideño</span><em>Hogar &amp; deco</em></figcaption></figure>
+      <figure class="gi" data-cat="juguetes"><button type="button" class="gi-btn" data-full="/img/trabajos/tateti.webp" aria-label="Ampliar: Ta-te-ti de bolsillo"><img src="/img/trabajos/tateti-sm.webp" alt="Ta-te-ti de bolsillo" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Ta-te-ti de bolsillo</span><em>Juguetes</em></figcaption></figure>
+      <figure class="gi" data-cat="hogar"><button type="button" class="gi-btn" data-full="/img/trabajos/maceta-recien-impresa.webp" aria-label="Ampliar: Maceta con figura, recién salida de la impresora"><img src="/img/trabajos/maceta-recien-impresa-sm.webp" alt="Maceta con figura, recién salida de la impresora" width="315" height="560" loading="lazy" decoding="async"></button><figcaption><span>Maceta con figura, recién salida de la impresora</span><em>Hogar &amp; deco</em></figcaption></figure>
     </div>
     <div class="ig-band rv">
       <p><strong>Mirá los trabajos terminados</strong> en Instagram y TikTok: fotos y videos reales de cada impresión.</p>
@@ -571,6 +626,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-
 
 <a class="wa-float wa-link" href="https://wa.me/5493794903566" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
+<dialog class="lb" id="lb" aria-label="Foto ampliada"><div class="lb-in"><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+  <button class="lb-x" type="button" aria-label="Cerrar">&times;</button>
+  <button class="lb-nav p" type="button" aria-label="Anterior">&#8249;</button>
+  <button class="lb-nav n" type="button" aria-label="Siguiente">&#8250;</button></dialog>
+
 <script>
 (function(){
   var WA='5493794903566';
@@ -600,6 +660,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-
     mail.href='mailto:info@somos4studio.com.ar?subject='+encodeURIComponent('Cotización impresión 3D')+'&body='+encodeURIComponent(msg);
   }
   form.addEventListener('input',render);form.addEventListener('change',render);render();
+
+
+  /* galería: filtros + lightbox */
+  var gis=[].slice.call(document.querySelectorAll('.gi')),gfs=document.querySelectorAll('.gf');
+  gfs.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;gfs.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    gis.forEach(function(g){g.hidden=!(f==='all'||g.dataset.cat===f)});
+  })});
+  var lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap'),cur=0;
+  function vis(){return gis.filter(function(g){return !g.hidden})}
+  function show(g){var b=g.querySelector('.gi-btn'),im=g.querySelector('img');li.src=b.dataset.full;li.alt=im.alt;
+    lc.innerHTML='';lc.textContent=im.alt;var sm=document.createElement('small');sm.textContent=g.querySelector('em').textContent;lc.appendChild(sm);cur=vis().indexOf(g)}
+  function step(d){var v=vis();show(v[(cur+d+v.length)%v.length])}
+  gis.forEach(function(g){g.querySelector('.gi-btn').addEventListener('click',function(){show(g);if(lb.showModal)lb.showModal();else window.open(this.dataset.full)})});
+  lb.querySelector('.lb-x').addEventListener('click',function(){lb.close()});
+  lb.querySelector('.p').addEventListener('click',function(){step(-1)});
+  lb.querySelector('.n').addEventListener('click',function(){step(1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-in'))lb.close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 
