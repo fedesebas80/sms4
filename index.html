@@ -32,8 +32,17 @@
   "priceRange": "$$",
   "email": "info@somos4studio.com.ar",
   "telephone": "+5493794903566",
-  "areaServed": {"@type": "City", "name": "Corrientes", "containedInPlace": {"@type": "AdministrativeArea", "name": "Provincia de Corrientes, Argentina"}},
-  "address": {"@type": "PostalAddress", "addressLocality": "Corrientes", "addressRegion": "Corrientes", "addressCountry": "AR"},
+  "areaServed": [
+    {"@type": "City", "name": "Corrientes", "containedInPlace": {"@type": "AdministrativeArea", "name": "Provincia de Corrientes, Argentina"}},
+    {"@type": "City", "name": "Resistencia", "containedInPlace": {"@type": "AdministrativeArea", "name": "Provincia del Chaco, Argentina"}}
+  ],
+  "address": {"@type": "PostalAddress", "streetAddress": "Carlos Castellán 3776", "addressLocality": "Corrientes", "addressRegion": "Corrientes", "postalCode": "W3400", "addressCountry": "AR"},
+  "geo": {"@type": "GeoCoordinates", "latitude": -27.526461, "longitude": -58.8088437},
+  "hasMap": "https://www.google.com/maps?cid=5568529318647924186",
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00"}
+  ],
   "knowsAbout": ["Impresión 3D", "Diseño 3D", "Prototipado rápido", "Impresión multicolor AMS", "Modelado paramétrico", "Bambu Lab"],
   "makesOffer": [
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Impresión 3D por encargo"}},
@@ -41,7 +50,7 @@
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Prototipado y series cortas"}},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Impresión multicolor AMS"}}
   ],
-  "sameAs": ["https://www.instagram.com/somos4.studio/", "https://www.tiktok.com/@somos4.studio"]
+  "sameAs": ["https://www.instagram.com/somos4.studio/", "https://www.tiktok.com/@somos4.studio", "https://www.google.com/maps?cid=5568529318647924186"]
 }
 </script>
 <style>
@@ -601,7 +610,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-
       <details><summary>¿Cuánto tarda?<span class="pm">+</span></summary><p>Depende de la complejidad de la pieza y de la cantidad. Te confirmamos el plazo junto con la cotización, antes de empezar.</p></details>
       <details><summary>¿Pueden imprimir en varios colores?<span class="pm">+</span></summary><p>Sí. Con el sistema AMS de Bambu Lab imprimimos hasta 4 colores en una misma pieza, sin pintar ni pegar.</p></details>
       <details><summary>¿Hacen series para mi negocio?<span class="pm">+</span></summary><p>Sí. Producimos series cortas para emprendedores y empresas: llaveros, merchandising, packaging, repuestos y prototipos para validar antes de fabricar.</p></details>
-      <details><summary>¿Dónde están?<span class="pm">+</span></summary><p>Estamos en Corrientes, Argentina. Coordinamos la entrega cuando el pedido está listo.</p></details>
+      <details><summary>¿Dónde están?<span class="pm">+</span></summary><p>Nuestro estudio está en Carlos Castellán 3776, barrio Santa Catalina, Corrientes. Podés retirar tu pedido de lunes a viernes de 9 a 19 y los sábados de 9 a 13, o coordinamos la entrega cuando está listo. <a href="https://www.google.com/maps?cid=5568529318647924186" target="_blank" rel="noopener" style="color:var(--teal-lt)">Ver en Google Maps</a>.</p></details>
     </div>
   </div>
 </section>
@@ -633,7 +642,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;position:relative;z-
       <div><h4>Contacto</h4><ul>
         <li><a class="wa-link" href="https://wa.me/5493794903566" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>+54 9 379 490-3566</a></li>
         <li><a href="mailto:info@somos4studio.com.ar"><svg><use href="#i-mail"/></svg>info@somos4studio.com.ar</a></li>
-        <li><a href="#" style="pointer-events:none"><svg><use href="#i-pin"/></svg>Corrientes, Argentina</a></li>
+        <li><a href="https://www.google.com/maps?cid=5568529318647924186" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Carlos Castellán 3776, Corrientes</a></li>
       </ul></div>
       <div><h4>Seguinos</h4><ul>
         <li><a href="https://www.instagram.com/somos4.studio/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@somos4.studio</a></li>
