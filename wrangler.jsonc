@@ -1,0 +1,20 @@
+{
+  // Sitio estático + un endpoint mínimo para registrar leads del cotizador en Twenty CRM.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sms4",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Solo /api/* pasa por el código; el resto se sirve como archivo estático, igual que antes.
+    "run_worker_first": ["/api/*"]
+  },
+  // Límite por IP para que nadie llene el CRM de basura (plan gratuito).
+  "ratelimits": [
+    { "name": "LEADS_RL", "namespace_id": "4401", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+  // Secreto requerido (se carga en el panel de Cloudflare, no en el repo):
+  //   TWENTY_COTIZADOR_WEBHOOK = URL del webhook del workflow "Web · Cotizador rápido"
+}
