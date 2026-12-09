@@ -209,6 +209,12 @@
           <div class="field"><label for="cant">Cantidad</label><input type="number" id="cant" name="cant" min="1" value="1" inputmode="numeric"></div>
           <div class="field"><label for="det">Contanos un poco más <small style="color:var(--ink3);font-weight:500">(opcional)</small></label><textarea id="det" name="det" rows="2" placeholder="Ej: soporte para celular con el logo de mi negocio"></textarea></div>
         </div>
+        <div class="row2 row-datos">
+          <div class="field"><label for="qnombre">Tu nombre</label><input type="text" id="qnombre" name="nombre" required minlength="2" maxlength="60" autocomplete="name" placeholder="Ej: Laura Gómez"></div>
+          <div class="field"><label for="qwa">Tu WhatsApp</label><input type="tel" id="qwa" name="whatsapp" required maxlength="25" autocomplete="tel" inputmode="tel" placeholder="Ej: 379 4466555"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="qweb">No completar</label><input type="text" id="qweb" name="web" tabindex="-1" autocomplete="off"></div>
+        <p class="q-priv">Usamos tu nombre y número solo para responderte este pedido.</p>
       </form>
       <aside class="summary rv" aria-live="polite">
         <span class="mono" style="color:var(--ink3)">Tu consulta</span>
@@ -394,11 +400,38 @@
     var rows=[['Archivo',val('archivo')],['Tipo',val('tipo')],['Material',val('material')],['Colores',val('colores')],['Tamaño',val('tam')],['Cantidad',cant+' u.']];
     var det=form.det.value.trim();
     sum.innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></li>'}).join('');
-    var msg='Hola SOMOS 4 STUDIO! Quiero cotizar una impresión 3D:\n'+rows.map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+(det?'\n• Detalle: '+det:'');
+    var nom=form.nombre.value.trim();
+    var msg='Hola SOMOS 4 STUDIO!'+(nom?' Soy '+nom+'.':'')+' Quiero cotizar una impresión 3D:\n'+rows.map(function(r){return '• '+r[0]+': '+r[1]}).join('\n')+(det?'\n• Detalle: '+det:'');
     wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     mail.href='mailto:info@somos4studio.com.ar?subject='+encodeURIComponent('Cotización impresión 3D')+'&body='+encodeURIComponent(msg);
   }
   form.addEventListener('input',render);form.addEventListener('change',render);render();
+
+  /* registra el pedido como lead en el CRM antes de pasar a WhatsApp / email */
+  var sent='';
+  function lead(canal){
+    var data={nombre:form.nombre.value.trim(),whatsapp:form.whatsapp.value.trim(),web:form.web.value,
+      archivo:val('archivo'),tipo:val('tipo'),material:val('material'),colores:val('colores'),tam:val('tam'),
+      cant:Math.max(1,parseInt(form.cant.value,10)||1),det:form.det.value.trim(),canal:canal};
+    var body=JSON.stringify(data);
+    if(body===sent)return; sent=body;
+    try{
+      if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/cotizador',new Blob([body],{type:'application/json'}))))
+        fetch('/api/cotizador',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  function gate(canal){return function(e){
+    var ok=form.nombre.checkValidity()&&form.whatsapp.checkValidity()&&form.whatsapp.value.replace(/\D/g,'').length>=8;
+    if(!ok){
+      e.preventDefault();
+      if(!form.nombre.checkValidity()){form.nombre.reportValidity();form.nombre.focus();}
+      else{form.whatsapp.setCustomValidity('Poné tu número con característica, ej: 379 4466555');form.whatsapp.reportValidity();form.whatsapp.focus();}
+      return;
+    }
+    render(); lead(canal);
+  }}
+  form.whatsapp.addEventListener('input',function(){form.whatsapp.setCustomValidity('')});
+  wa.addEventListener('click',gate('whatsapp'));mail.addEventListener('click',gate('email'));
 
 
   /* galería: filtros + lightbox */

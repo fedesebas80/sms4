@@ -147,8 +147,11 @@ h2 em{font-style:normal;color:var(--copper-lt)}
 .seg .dots{display:flex;gap:2px}
 .seg .dots i{width:8px;height:8px;border-radius:2px}
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:18px}
-input[type=number],textarea{width:100%;background:var(--base);border:1.5px solid var(--line2);border-radius:10px;padding:13px 14px;color:var(--ink);font:inherit;font-size:15px;resize:vertical}
-input[type=number]:focus,textarea:focus{outline:none;border-color:var(--teal-lt)}
+.row-datos{grid-template-columns:1fr 1fr}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.q-priv{color:var(--ink3);font-size:13px;margin-top:-10px}
+input[type=number],input[type=text],input[type=tel],textarea{width:100%;background:var(--base);border:1.5px solid var(--line2);border-radius:10px;padding:13px 14px;color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+input[type=number]:focus,input[type=text]:focus,input[type=tel]:focus,textarea:focus{outline:none;border-color:var(--teal-lt)}
 .summary{position:sticky;top:96px;background:linear-gradient(170deg,var(--card),var(--bg));border:1px solid var(--line2);border-radius:20px;padding:30px;overflow:hidden}
 .summary::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal) 0 25%,var(--copper) 25% 50%,var(--blue) 50% 75%,var(--gold) 75%)}
 .summary h3{font-family:var(--display);font-size:20px;margin:8px 0 18px}
